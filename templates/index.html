@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>乱码恢复工具</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="description" content="在线乱码恢复工具，可以帮助你恢复乱码文本和文件。">
+<meta name="keywords" content="乱码, 恢复, 文本, 工具">
+<meta name="author" content="你的名字">
+
+</head>
+<body>
+    <div class="container">
+        <h1 align="center">乱码恢复工具</h1>
+        <form method="post" action="/" enctype="multipart/form-data">
+            <p>请输入乱码的文本：</p>
+            <textarea name="inputStr" rows="5" cols="60"></textarea>
+            <br><br>
+            <p>或者上传一个包含乱码的文本文件 (.txt)：</p>
+            <input type="file" name="file">
+            <br><br>
+            <input type="submit" class="myButton" value="自动恢复">
+        </form>
+        
+        {% if recovered_text %}
+        <h2>恢复后的文本</h2>
+        <textarea rows="10" cols="60" readonly>{{ recovered_text }}</textarea>
+        <br>
+        <form method="post" action="/download">
+            <input type="hidden" name="recovered_text" value="{{ recovered_text }}">
+            <input type="submit" class="myButton" value="下载修复后的文本">
+        </form>
+        {% endif %}
+        
+        {% if error %}
+        <p style="color:red;">{{ error }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
