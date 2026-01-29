@@ -1,40 +1,36 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>乱码恢复工具</title>
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
-    <meta name="description" content="在线乱码恢复工具，可以帮助你恢复乱码文本和文件。">
-<meta name="keywords" content="乱码, 恢复, 文本, 工具">
-<meta name="author" content="你的名字">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniRestore | Universal Text Decoder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #6366f1; --bg: #0f172a; --card: #1e293b; --text: #f8fafc; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+        .container { background: var(--card); padding: 2.5rem; border-radius: 1rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); width: 100%; max-width: 450px; text-align: center; border: 1px solid #334155; }
+        h1 { font-size: 1.8rem; margin-bottom: 0.5rem; background: linear-gradient(to right, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 2rem; }
+        .upload-area { border: 2px dashed #475569; padding: 2rem; border-radius: 0.75rem; transition: all 0.3s; cursor: pointer; position: relative; }
+        .upload-area:hover { border-color: var(--primary); background: #1e293b; }
+        input[type="file"] { position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer; }
+        .btn { background: var(--primary); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; width: 100%; margin-top: 1.5rem; transition: opacity 0.2s; }
+        .btn:hover { opacity: 0.9; }
+        .footer { margin-top: 1.5rem; font-size: 0.8rem; color: #64748b; }
+    </style>
 </head>
 <body>
     <div class="container">
-        <h1 align="center">乱码恢复工具</h1>
-        <form method="post" action="/" enctype="multipart/form-data">
-            <p>请输入乱码的文本：</p>
-            <textarea name="inputStr" rows="5" cols="60"></textarea>
-            <br><br>
-            <p>或者上传一个包含乱码的文本文件 (.txt)：</p>
-            <input type="file" name="file">
-            <br><br>
-            <input type="submit" class="myButton" value="自动恢复">
+        <h1>🌀 OmniRestore</h1>
+        <p>Drop your garbled .txt file here to restore it.</p>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="upload-area">
+                <span>📁 Click or Drag File</span>
+                <input type="file" name="file" accept=".txt" required>
+            </div>
+            <button type="submit" class="btn">Restore & Download</button>
         </form>
-        
-        {% if recovered_text %}
-        <h2>恢复后的文本</h2>
-        <textarea rows="10" cols="60" readonly>{{ recovered_text }}</textarea>
-        <br>
-        <form method="post" action="/download">
-            <input type="hidden" name="recovered_text" value="{{ recovered_text }}">
-            <input type="submit" class="myButton" value="下载修复后的文本">
-        </form>
-        {% endif %}
-        
-        {% if error %}
-        <p style="color:red;">{{ error }}</p>
-        {% endif %}
+        <div class="footer">Universal Encoding Decoder v2.0</div>
     </div>
 </body>
 </html>
