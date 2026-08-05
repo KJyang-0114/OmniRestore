@@ -1,54 +1,37 @@
-# 🌀 OmniRestore (Garble-Fixer)
+# OmniRestore
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![Flask](https://img.shields.io/badge/framework-Flask-lightgrey.svg)](https://flask.palletsprojects.com/)
+**為遇到舊文字檔編碼問題的人，這個 Flask 小工具嘗試辨識 bytes 編碼，並下載 UTF-8 版本。**
 
-**OmniRestore** is a lightweight, web-based tool designed to rescue your text files from the "Garbled Text Hell" (Mojibake). Whether it's a legacy BIG5, GBK, or Shift-JIS encoding issue, OmniRestore detects and converts it back to clean, readable UTF-8.
+> Small text-encoding recovery prototype for converting common legacy encodings to UTF-8.
 
-[中文說明](#-中文說明) | [Features](#-features) | [Quick Start](#-quick-start)
+## 流程
 
----
-
-## ✨ Features
-- **Auto-Detection**: Powered by `chardet` to accurately identify source encoding.
-- **Web UI**: Clean and intuitive interface for file uploading and instant preview.
-- **Universal Support**: Handles common encoding conflicts (UTF-8, GBK, BIG5, Latin-1, etc.).
-- **Lightweight**: Zero database required, easy to deploy on Heroku/Vercel/Local.
-
-## 🚀 Quick Start
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/KJyang-0114/OmniRestore.git
-cd OmniRestore
+```text
+上傳文字檔（最大 2 MiB）
+        ↓
+chardet 提示候選編碼
+        ↓
+依序嘗試 UTF-8 / Big5 / GB18030 / Shift-JIS / UTF-16
+        ↓
+輸出 UTF-8 文字檔
 ```
 
-### 2. Install dependencies
+## 技術決策與限制
+
+- `chardet` 提供 heuristic，不把偵測結果描述成保證正確。
+- 使用 `secure_filename` 處理下載檔名，並限制 request 大小。
+- 所有處理都在單次 request 記憶體內完成；沒有資料庫與外部 AI API。
+- 這是文字編碼轉換器，不會理解語意，也無法修復已遺失 bytes 的內容。
+- 狀態：可執行學習原型；尚未商業化。
+
+## 執行與驗證
+
 ```bash
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-### 3. Run the application
-```bash
+python -m unittest discover -s tests -v
 python app.py
 ```
-Visit `http://127.0.0.1:5000` in your browser.
 
----
-
-## 🏮 中文說明
-**OmniRestore** 是一個輕量級的網頁工具，專門解決惱人的「亂碼」問題（Mojibake）。
-- **自動偵測**：自動識別上傳檔案的原始編碼。
-- **即時修復**：支援常見的編碼轉換，如從簡體/繁體中文舊系統轉向通用 UTF-8。
-- **簡單易用**：一鍵上傳，直接下載修復後的檔案。
-
----
-
-## 🛠️ Tech Stack
-- **Backend**: Python / Flask
-- **Detection**: Chardet
-- **Frontend**: HTML5 / CSS3 / Vanilla JS
-
-## 📜 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+開啟 `http://127.0.0.1:5000`。
